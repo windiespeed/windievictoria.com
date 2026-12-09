@@ -3,6 +3,7 @@ import DesignCarousel from './DesignCarousel';
 
 const projects = [
   { id: 'infinity-kiosk',   category: 'Engineering' },
+  { id: 'mel-family-calendar', category: 'Engineering' },
   { id: 'nextscript',       category: 'Engineering' },
   { id: 'microlearning',    category: 'Engineering' },
   { id: 'lms',              category: 'Engineering' },
@@ -155,6 +156,95 @@ export default function Projects() {
             />
             <figcaption className="mt-3 text-xs font-mono text-text-secondary">
               // Home screen of the 43&quot; touchscreen kiosk at INFINITY Science Center
+            </figcaption>
+          </figure>
+        </div>
+      )}
+
+      {/* Mel Family Calendar */}
+      {show('mel-family-calendar') && (
+        <div className="bg-surface-dark border border-warm-border rounded-2xl p-8 md:p-12 transition-all duration-500 hover:bg-surface-hover/80 group mb-8 relative overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <div className="lg:col-span-7 flex flex-col justify-between h-full relative z-10">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-neon-green font-mono text-sm tracking-wide uppercase font-semibold">
+                    Full-Stack Web App · Solo Build
+                  </span>
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-neon-green shadow-[0_0_8px_#00FF66]" />
+                </div>
+                <h3 className="text-3xl font-bold text-text-primary group-hover:text-neon-pink transition-colors duration-300 mb-4">
+                  Mel Family Calendar
+                </h3>
+                <h4 className="text-text-primary/90 font-medium text-base mb-4 leading-relaxed">
+                  One Shared Screen for the Whole Family&apos;s Day, with a Private Account for Everyone on It.
+                </h4>
+                <p className="text-text-secondary text-sm md:text-base leading-relaxed mb-4">
+                  Designed, built and shipped solo: a family organizer that runs on a wall tablet and on everyone&apos;s phones. Each family member, kids included, signs in with their own Google account, so they see their own things and get reminders only about what&apos;s theirs. The calendar merges linked Google Calendars with two-way sync, alongside chores, routines, star rewards, shared lists, medicine reminders, travel plans, wish lists and notes.
+                </p>
+                <p className="text-text-secondary text-sm md:text-base leading-relaxed mb-6">
+                  Grown-up and kid roles control who can change what, and every household&apos;s data is kept apart. A wall tablet signs in or becomes the family display by scanning a QR code from a phone, and an Android app turns it into the tablet&apos;s home screen. Scheduled background jobs sync calendars, send push reminders and create recurring chores.
+                </p>
+              </div>
+              <ul aria-label="Tech stack" className="flex flex-wrap gap-2 mt-2 list-none">
+                {['Next.js 15', 'React 19', 'TypeScript', 'Prisma / PostgreSQL', 'Auth.js + Google OAuth', 'Google Calendar API', 'Web Push', 'Firebase App Hosting'].map((tech) => (
+                  <li key={tech} className="bg-bg-dark text-text-secondary text-xs font-mono px-3 py-1.5 rounded-md border border-warm-border/60 group-hover:border-warm-border transition-colors">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div
+                role="img"
+                aria-label="Household overview: one Google sign-in per person, owner, grown-up and kid roles, running on a wall tablet, phones and Android"
+                className="bg-bg-dark border border-warm-border rounded-xl p-6 h-64 flex flex-col justify-between font-mono text-xs text-text-secondary group-hover:border-warm-border/90 transition-colors"
+              >
+                <div aria-hidden="true" className="flex justify-between items-center border-b border-warm-border pb-3">
+                  <span className="text-neon-pink">household_config.json</span>
+                  <div className="flex gap-1">
+                    <div className="w-2 h-2 rounded-full bg-warm-border" />
+                    <div className="w-2 h-2 rounded-full bg-warm-border" />
+                  </div>
+                </div>
+                <div aria-hidden="true" className="space-y-2 grow pt-4">
+                  <p className="text-text-primary/40">{"{"}</p>
+                  <p className="pl-4"><span className="text-neon-green">"accounts"</span>: "1 Google sign-in per person",</p>
+                  <p className="pl-4"><span className="text-neon-green">"roles"</span>: "owner · grown-up · kid",</p>
+                  <p className="pl-4"><span className="text-neon-green">"devices"</span>: "wall tablet · phones · Android"</p>
+                  <p className="text-text-primary/40">{"}"}</p>
+                </div>
+                <div aria-hidden="true" className="text-right text-xs text-neon-green/60">
+                  // Live at melfamilycalendar.com
+                </div>
+              </div>
+              <a
+                href="https://melfamilycalendar.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Visit the live Mel Family Calendar site (opens in new tab)"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-bg-dark border border-warm-border rounded-xl text-sm font-medium text-text-secondary transition-all duration-300 hover:border-neon-pink hover:text-neon-pink group/btn"
+              >
+                View Live Site
+                <span aria-hidden="true" className="font-mono group-hover/btn:translate-x-1 transition-transform">→</span>
+              </a>
+            </div>
+
+          </div>
+
+          <figure className="mt-8 relative z-10">
+            <img
+              src="/projects/mel-family-calendar-home.jpg"
+              alt="The app's Home screen in dark mode: a greeting, a family message reading “Pizza night Friday! Soccer moved to 5:30 today.”, a large clock, the weather with a five-day forecast, today's schedule color-coded by family member, and today's chores with star values."
+              width="1600"
+              height="1075"
+              loading="lazy"
+              className="w-full h-auto rounded-xl border border-warm-border group-hover:border-warm-border/90 transition-colors"
+            />
+            <figcaption className="mt-3 text-xs font-mono text-text-secondary">
+              // Home screen on the family wall tablet (sample family)
             </figcaption>
           </figure>
         </div>

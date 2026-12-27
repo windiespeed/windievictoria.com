@@ -1,7 +1,7 @@
-// Loads Google Analytics (GA4) when a Measurement ID is set.
-// Set VITE_GA_MEASUREMENT_ID (e.g. G-XXXXXXXXXX) in Vercel's Environment Variables,
-// then redeploy. Without it, nothing is loaded.
-const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
+// Loads Google Analytics (GA4) for windievictoria.com.
+// The Measurement ID is public (it appears in every page that uses it).
+// To override it, set VITE_GA_MEASUREMENT_ID in Vercel's Environment Variables.
+const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-JM4VM7SM9S';
 
 if (measurementId && typeof window !== 'undefined') {
   const script = document.createElement('script');
